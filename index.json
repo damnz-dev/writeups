@@ -1,7 +1,7 @@
 {
-  "total": 17,
+  "total": 20,
   "counts": {
-    "machines": 17,
+    "machines": 20,
     "web": 0,
     "pwn": 0,
     "crypto": 0,
@@ -171,6 +171,40 @@
       "id": "10"
     },
     {
+      "title": "Connected",
+      "subtitle": "Exposed VoIP Management Surface & Local Linux Privilege Escalation",
+      "category": "machines",
+      "difficulty": "medium",
+      "tags": [
+        "voip",
+        "freepbx",
+        "web-appsec",
+        "linux",
+        "privesc"
+      ],
+      "date": "2026-11",
+      "path": "machines/connected.md",
+      "url": "https://github.com/damnz-dev/writeups/blob/main/machines/connected.md",
+      "id": "11"
+    },
+    {
+      "title": "DanglingTree",
+      "subtitle": "Anonymous File Exposure, Web/Mail Boundary Seams & AD CS ESC1 PKINIT Abuse",
+      "category": "machines",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "adcs",
+        "dpapi",
+        "pkinit",
+        "windows"
+      ],
+      "date": "2026-11",
+      "path": "machines/danglingtree.md",
+      "url": "https://github.com/damnz-dev/writeups/blob/main/machines/danglingtree.md",
+      "id": "12"
+    },
+    {
       "title": "DarkZeroReturns",
       "subtitle": "CI/CD Runner Abuse, Kerberos Collision & Cross-Forest Trust Forgery",
       "category": "machines",
@@ -184,7 +218,7 @@
       "date": "2026-11",
       "path": "machines/darkzeroreturns.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/darkzeroreturns.md",
-      "id": "11"
+      "id": "13"
     },
     {
       "title": "DutyBound",
@@ -200,7 +234,7 @@
       "date": "2026-11",
       "path": "machines/dutybound.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/dutybound.md",
-      "id": "12"
+      "id": "14"
     },
     {
       "title": "Enigma",
@@ -216,7 +250,7 @@
       "date": "2026-11",
       "path": "machines/enigma.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/enigma.md",
-      "id": "13"
+      "id": "15"
     },
     {
       "title": "Nimbus",
@@ -232,7 +266,7 @@
       "date": "2026-11",
       "path": "machines/nimbus.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/nimbus.md",
-      "id": "14"
+      "id": "16"
     },
     {
       "title": "Oraculo",
@@ -248,7 +282,7 @@
       "date": "2026-11",
       "path": "machines/oraculo.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/oraculo.md",
-      "id": "15"
+      "id": "17"
     },
     {
       "title": "Paperwork",
@@ -264,7 +298,7 @@
       "date": "2026-11",
       "path": "machines/paperwork.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/paperwork.md",
-      "id": "16"
+      "id": "18"
     },
     {
       "title": "Takeoff",
@@ -280,7 +314,25 @@
       "date": "2026-11",
       "path": "machines/takeoff.md",
       "url": "https://github.com/damnz-dev/writeups/blob/main/machines/takeoff.md",
-      "id": "17"
+      "id": "19"
+    },
+    {
+      "title": "Unclaimed",
+      "subtitle": "Text-to-SQL Prompt Injection, Database Impersonation & SeBackupPrivilege Abuse",
+      "category": "machines",
+      "difficulty": "medium",
+      "tags": [
+        "prompt-injection",
+        "llm-security",
+        "mssql",
+        "dpapi",
+        "sebackupprivilege",
+        "windows"
+      ],
+      "date": "2026-11",
+      "path": "machines/unclaimed.md",
+      "url": "https://github.com/damnz-dev/writeups/blob/main/machines/unclaimed.md",
+      "id": "20"
     }
   ]
 }
