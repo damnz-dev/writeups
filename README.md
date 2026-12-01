@@ -4,8 +4,8 @@
 
 <!-- STATS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/case_files-20-5eead4?style=for-the-badge&labelColor=0b1117" alt="total"/>
-  <img src="https://img.shields.io/badge/Machines-20-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/>
+  <img src="https://img.shields.io/badge/case_files-19-5eead4?style=for-the-badge&labelColor=0b1117" alt="total"/>
+  <img src="https://img.shields.io/badge/Machines-19-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/>
 </p>
 <!-- STATS:END -->
 
@@ -21,10 +21,9 @@ never flags, credentials, target addresses or copy-paste exploitation steps.
 <!-- INDEX:START -->
 | # | Case | Category | Difficulty | Tags | Link |
 |:-:|:-----|:--------:|:----------:|:-----|:----:|
-| `20` | **Unclaimed**<br><sub>Text-to-SQL Prompt Injection, Database Impersonation & SeBackupPrivilege Abuse</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Medium-f59e0b?style=flat-square&labelColor=0b1117" alt="medium"/> | `prompt-injection` `llm-security` `mssql` `dpapi` `sebackupprivilege` `windows` | [`↗ read`](./machines/unclaimed.md) |
-| `19` | **Takeoff**<br><sub>Go Template SSTI, Custom Binary Token Forgery & Container Bind Escapes</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Hard-ef4444?style=flat-square&labelColor=0b1117" alt="hard"/> | `ssti` `golang` `containers` `privesc` | [`↗ read`](./machines/takeoff.md) |
-| `18` | **Paperwork**<br><sub>Printer Job Language Traversal & UNIX Socket Descriptor Exposure</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Easy-22c55e?style=flat-square&labelColor=0b1117" alt="easy"/> | `pjl` `path-traversal` `ipc` `linux` | [`↗ read`](./machines/paperwork.md) |
-| `17` | **Oraculo**<br><sub>Indirect RAG Prompt Injection, Loopback Resolver Abuse & Unsigned Plugins</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Medium-f59e0b?style=flat-square&labelColor=0b1117" alt="medium"/> | `ai-security` `rag` `idor` `linux` | [`↗ read`](./machines/oraculo.md) |
+| `19` | **Unclaimed**<br><sub>Text-to-SQL Prompt Injection, Database Impersonation & SeBackupPrivilege Abuse</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Medium-f59e0b?style=flat-square&labelColor=0b1117" alt="medium"/> | `prompt-injection` `llm-security` `mssql` `dpapi` `sebackupprivilege` `windows` | [`↗ read`](./machines/unclaimed.md) |
+| `18` | **Takeoff**<br><sub>Go Template SSTI, Custom Binary Token Forgery & Container Bind Escapes</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Hard-ef4444?style=flat-square&labelColor=0b1117" alt="hard"/> | `ssti` `golang` `containers` `privesc` | [`↗ read`](./machines/takeoff.md) |
+| `17` | **Paperwork**<br><sub>Printer Job Language Traversal & UNIX Socket Descriptor Exposure</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Easy-22c55e?style=flat-square&labelColor=0b1117" alt="easy"/> | `pjl` `path-traversal` `ipc` `linux` | [`↗ read`](./machines/paperwork.md) |
 | `16` | **Nimbus**<br><sub>SSRF Metadata Bypass, Async Queue RCE & Build Container Escape</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Hard-ef4444?style=flat-square&labelColor=0b1117" alt="hard"/> | `cloud` `ssrf` `deserialization` `containers` | [`↗ read`](./machines/nimbus.md) |
 | `15` | **Enigma**<br><sub>NFS/Mail Exposure, Authenticated CMS RCE & Loopback Console Injection</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Easy-22c55e?style=flat-square&labelColor=0b1117" alt="easy"/> | `nfs` `cms` `command-injection` `linux` | [`↗ read`](./machines/enigma.md) |
 | `14` | **DutyBound**<br><sub>Barcode Audit Injection, X11 Socket Hijacking & Systemd Path Eval</sub> | <img src="https://img.shields.io/badge/Machines-5eead4?style=flat-square&labelColor=0b1117" alt="Machines"/> | <img src="https://img.shields.io/badge/Medium-f59e0b?style=flat-square&labelColor=0b1117" alt="medium"/> | `sqli` `x11` `systemd` `linux` | [`↗ read`](./machines/dutybound.md) |
