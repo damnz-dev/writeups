@@ -3,11 +3,12 @@
 
 Outputs (all generated, do not edit by hand):
   - README.md            -> blocks between <!-- STATS --> and <!-- INDEX --> markers
-  - <category>/README.md -> per-category listing
+  - <category>/README.md -> per-category listing (for existing non-empty folders)
   - index.json           -> machine-readable index consumed by the profile README
 
 To add a writeup: drop a .md file (copied from TEMPLATE.md) into a category folder.
 """
+from html import escape
 import json
 import pathlib
 import re
@@ -16,18 +17,19 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO_BLOB = "https://github.com/damnz-dev/writeups/blob/main"
 
-# folder -> (display name, accent color)
+# folder -> (display name, accent color) — synced with damnz-dev galaxy neon-purple palette
 CATEGORIES = {
-    "machines":  ("Machines",  "5eead4"),
-    "web":       ("Web",       "38bdf8"),
-    "pwn":       ("Pwn",       "f87171"),
-    "crypto":    ("Crypto",    "a78bfa"),
-    "rev":       ("Reversing", "fbbf24"),
-    "forensics": ("Forensics", "34d399"),
+    "machines":  ("Machines",  "a855f7"),
+    "web":       ("Web",       "c084fc"),
+    "pwn":       ("Pwn",       "f472b6"),
+    "crypto":    ("Crypto",    "818cf8"),
+    "rev":       ("Reversing", "e879f9"),
+    "forensics": ("Forensics", "38bdf8"),
     "misc":      ("Misc",      "94a3b8"),
 }
-DIFFICULTY = {"easy": "22c55e", "medium": "f59e0b", "hard": "ef4444", "insane": "a855f7"}
-BG = "0b1117"
+DIFFICULTY = {"easy": "34d399", "medium": "fbbf24", "hard": "f43f5e", "insane": "e879f9"}
+BG = "0d0620"
+DARK_BG = "070312"
 
 
 def esc(text: str) -> str:
@@ -35,9 +37,9 @@ def esc(text: str) -> str:
     return urllib.parse.quote(str(text).replace("-", "--").replace("_", "__").replace(" ", "_"))
 
 
-def badge(message: str, color: str, label: str | None = None, style: str = "flat-square") -> str:
+def badge(message: str, color: str, label: str | None = None, style: str = "flat-square", label_bg: str = BG) -> str:
     path = f"{esc(label)}-{esc(message)}-{color}" if label else f"{esc(message)}-{color}"
-    return f"https://img.shields.io/badge/{path}?style={style}&labelColor={BG}"
+    return f"https://img.shields.io/badge/{path}?style={style}&labelColor={label_bg}"
 
 
 def parse_front_matter(text: str) -> dict:
@@ -61,7 +63,10 @@ def parse_front_matter(text: str) -> dict:
 def collect() -> list[dict]:
     entries = []
     for folder in CATEGORIES:
-        for path in sorted((ROOT / folder).glob("*.md")):
+        folder_dir = ROOT / folder
+        if not folder_dir.is_dir():
+            continue
+        for path in sorted(folder_dir.glob("*.md")):
             if path.name.lower() == "readme.md":
                 continue
             fm = parse_front_matter(path.read_text(encoding="utf-8"))
@@ -87,12 +92,17 @@ def row(e: dict, rel_prefix: str = "./") -> str:
     diff = e["difficulty"]
     title = f"**{e['title']}**" + (f"<br><sub>{e['subtitle']}</sub>" if e["subtitle"] else "")
     tags = " ".join(f"`{t}`" for t in e["tags"]) or "—"
+    btn = (
+        f'<a href="{rel_prefix}{e["path"]}">'
+        f'<img src="{rel_prefix}assets/btn-open.svg" alt="Open {escape(e["title"])}" height="20"/>'
+        f"</a>"
+    )
     return (
         f"| `{e['id']}` | {title} "
         f"| <img src=\"{badge(name, color)}\" alt=\"{name}\"/> "
         f"| <img src=\"{badge(diff.title(), DIFFICULTY.get(diff, '475569'))}\" alt=\"{diff}\"/> "
         f"| {tags} "
-        f"| [`↗ read`]({rel_prefix}{e['path']}) |"
+        f"| {btn} |"
     )
 
 
@@ -107,11 +117,11 @@ def replace_block(text: str, marker: str, content: str) -> str:
 def main() -> None:
     entries = collect()
 
-    # README: stats badges
+    # README: stats badges (galaxy neon-purple palette)
     counts = {c: sum(e["category"] == c for e in entries) for c in CATEGORIES}
-    stats = [f'<img src="{badge(str(len(entries)), "5eead4", "case files", "for-the-badge")}" alt="total"/>']
+    stats = [f'<img src="{badge(str(len(entries)), "7c3aed", "case files", "for-the-badge", DARK_BG)}" alt="total"/>']
     stats += [
-        f'<img src="{badge(str(n), color, name)}" alt="{name}"/>'
+        f'<img src="{badge(str(n), color, name, "for-the-badge", DARK_BG)}" alt="{name}"/>'
         for c, (name, color) in CATEGORIES.items() if (n := counts[c])
     ]
     stats_block = '<p align="center">\n  ' + "\n  ".join(stats) + "\n</p>"
@@ -121,22 +131,35 @@ def main() -> None:
     text = readme.read_text(encoding="utf-8")
     text = replace_block(text, "STATS", stats_block)
     text = replace_block(text, "INDEX", f"{TABLE_HEAD}\n{rows}")
-    readme.write_text(text, encoding="utf-8")
+    readme.write_text(text, encoding="utf-8", newline="\n")
 
-    # Per-category READMEs
+    # Per-category READMEs (only for existing folders containing writeups)
+    back_badge = badge("writeups", "7c3aed", "← BACK TO INDEX", "flat-square", DARK_BG)
     for folder, (name, color) in CATEGORIES.items():
+        folder_dir = ROOT / folder
+        if not folder_dir.is_dir():
+            continue
         items = [e for e in reversed(entries) if e["category"] == folder]
-        body = "\n".join(row(e, "../") for e in items) if items else "| — | _No writeups yet_ | | | | |"
-        (ROOT / folder / "README.md").write_text(
-            f'# <img src="{badge(name, color, style="for-the-badge")}" alt="{name}"/>\n\n'
-            f"{TABLE_HEAD}\n{body}\n\n<sub>← back to the [full index](../README.md)</sub>\n",
+        if not items:
+            continue
+        body = "\n".join(row(e, "../") for e in items)
+        (folder_dir / "README.md").write_text(
+            f'<p align="center">\n'
+            f'  <img src="{badge(name, color, "CATEGORY", "for-the-badge", DARK_BG)}" alt="{name}"/>\n'
+            f'  <img src="{badge(str(len(items)), "a855f7", "CASES", "for-the-badge", DARK_BG)}" alt="cases"/>\n'
+            f'</p>\n\n'
+            f'<p align="center"><img src="../assets/divider.svg" width="900" alt=""/></p>\n\n'
+            f"{TABLE_HEAD}\n{body}\n\n"
+            f'<p align="center"><a href="../README.md"><img src="{back_badge}" alt="Back to index"/></a></p>\n',
             encoding="utf-8",
+            newline="\n",
         )
 
     # Machine-readable index for the profile README
     (ROOT / "index.json").write_text(
         json.dumps({"total": len(entries), "counts": counts, "entries": entries}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"indexed {len(entries)} writeup(s)")
 
