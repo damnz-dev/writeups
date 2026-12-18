@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="16" viewBox="0 0 900 16" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="divLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#070312" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#e879f9" stop-opacity="0.95"/>
+      <stop offset="0.8" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#070312" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="divGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e879f9" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="7.5" width="900" height="1" fill="url(#divLine)"/>
+  <ellipse cx="450" cy="8" rx="48" ry="6" fill="url(#divGlow)">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3.6s" repeatCount="indefinite"/>
+  </ellipse>
+  <path d="M450 3 L452 7 L456 8 L452 9 L450 13 L448 9 L444 8 L448 7 Z" fill="#f5d0fe">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="3.6s" repeatCount="indefinite"/>
+  </path>
+</svg>

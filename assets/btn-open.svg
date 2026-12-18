@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="20" viewBox="0 0 86 20" role="img" aria-label="OPEN">
+  <defs>
+    <linearGradient id="oBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d0620"/>
+      <stop offset="1" stop-color="#1a0b3b"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="85" height="19" rx="4" fill="url(#oBg)" stroke="#a855f7" stroke-width="1"/>
+  <text x="15" y="13.5" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#f5d0fe" letter-spacing="0.8">OPEN</text>
+  <path d="M56 13.5 L64 6.5 M58 6.5 H64 V12.5" fill="none" stroke="#e879f9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
