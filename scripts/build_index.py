@@ -94,7 +94,7 @@ def row(e: dict, rel_prefix: str = "./") -> str:
     tags = " ".join(f"`{t}`" for t in e["tags"]) or "—"
     btn = (
         f'<a href="{rel_prefix}{e["path"]}">'
-        f'<img src="{rel_prefix}assets/btn-open.svg" alt="Open {escape(e["title"])}" height="20"/>'
+        f'<img src="{rel_prefix}assets/btn-open.svg?v=2" alt="Open {escape(e["title"])}" width="74" height="26"/>'
         f"</a>"
     )
     return (
@@ -106,7 +106,7 @@ def row(e: dict, rel_prefix: str = "./") -> str:
     )
 
 
-TABLE_HEAD = "| # | Case | Category | Difficulty | Tags | Link |\n|:-:|:-----|:--------:|:----------:|:-----|:----:|"
+TABLE_HEAD = "| # | Case | Category | Difficulty | Tags | &nbsp;&nbsp;&nbsp;Link&nbsp;&nbsp;&nbsp; |\n|:-:|:-----|:--------:|:----------:|:-----|:----:|"
 
 
 def replace_block(text: str, marker: str, content: str) -> str:
